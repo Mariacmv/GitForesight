@@ -1,263 +1,215 @@
 # 🔐 GitForesight
 
-> **Transformando o histórico do seu projeto em uma visão dos riscos que podem surgir amanhã.**
+**Transformando o histórico do seu projeto em uma visão dos riscos que podem surgir amanhã.**
 
-O **GitForesight** é uma ferramenta de análise de repositórios Git desenvolvida para identificar padrões de comportamento e possíveis riscos técnicos e organizacionais em projetos de software.
+O GitForesight é uma plataforma de análise de repositórios GitHub desenvolvida para identificar padrões de desenvolvimento e auxiliar na identificação de riscos técnicos e organizacionais em projetos de software.
 
-Em vez de apenas mostrar métricas sobre o que já aconteceu, o GitForesight utiliza o histórico do projeto para **simular diferentes cenários e estimar seus possíveis impactos**.
+A ferramenta utiliza informações do histórico do repositório para calcular indicadores, identificar áreas críticas e apresentar análises que apoiam a tomada de decisão pelas equipes de desenvolvimento.
+
+Em vez de observar apenas o que aconteceu, o GitForesight busca ajudar as equipes a compreender possíveis consequências dos padrões identificados no projeto.
+
+---
 
 ## 💡 A ideia
 
 Projetos de software acumulam informações valiosas em seu histórico: quem altera determinados arquivos, quais módulos sofrem mais mudanças, onde ocorre mais retrabalho e como a colaboração se distribui ao longo do tempo.
 
-Esses dados normalmente são utilizados apenas para gerar métricas.
+O GitForesight utiliza essas informações para identificar padrões e transformar dados históricos em indicadores de risco.
 
-O GitForesight propõe ir além:
+A proposta é responder perguntas como:
 
-> **E se pudéssemos utilizar o histórico do projeto para entender como diferentes situações poderiam afetar sua manutenção?**
+- Quais partes do projeto apresentam maior concentração de alterações?
+- Quais arquivos podem representar pontos críticos de manutenção?
+- Existe concentração de conhecimento em poucos desenvolvedores?
+- Quais áreas merecem maior atenção da equipe?
 
-Por exemplo:
+## 🔮 Análise e simulação de riscos
 
-```text
-Cenário atual
-     ↓
-Análise do histórico
-     ↓
-Identificação de padrões
-     ↓
-Simulação de cenários
-     ↓
-Estimativa de impacto
-     ↓
-Recomendação
-```
+Um dos objetivos do GitForesight é permitir a avaliação de cenários hipotéticos a partir dos dados históricos do repositório.
 
-## 🔮 Simulação de riscos
+Por exemplo, imagine que determinado desenvolvedor seja responsável por grande parte das alterações em um módulo importante.
 
-O principal diferencial do GitForesight é a possibilidade de simular cenários hipotéticos a partir dos dados históricos do repositório.
+Uma simulação de saída desse desenvolvedor pode ajudar a identificar:
 
-### Exemplo
+- Arquivos potencialmente afetados;
+- Módulos com concentração de conhecimento;
+- Arquivos sem um segundo mantenedor identificado;
+- Nível estimado de risco.
 
-Imagine que determinado desenvolvedor seja responsável pela maior parte das alterações em um módulo crítico.
+As simulações não representam previsões determinísticas. Elas utilizam os padrões observados no histórico para estimar possíveis impactos.
 
-O GitForesight pode identificar essa concentração e permitir uma simulação:
+## 📊 Indicadores analisados
 
-```text
-CENÁRIO: Saída do desenvolvedor
+O GitForesight utiliza informações do histórico do repositório para construir indicadores, incluindo:
 
-Desenvolvedor afetado: Developer A
+- Frequência e distribuição de commits;
+- Participação dos desenvolvedores;
+- Arquivos mais alterados;
+- Churn de código;
+- Concentração de conhecimento;
+- Identificação de hotspots;
+- Histórico de alterações;
+- Classificação de riscos.
 
-Arquivos diretamente afetados: 23
-Módulos críticos: 4
-Arquivos sem segundo mantenedor: 8
-
-Risco estimado: CRÍTICO
-```
-
-A ferramenta não afirma que o evento necessariamente acontecerá. Ela utiliza os padrões observados no histórico para **estimar o impacto potencial de diferentes cenários**.
-
-## 📊 Métricas analisadas
-
-O GitForesight pode utilizar diferentes informações do repositório para construir sua análise, incluindo:
-
-* Frequência de commits
-* Distribuição de contribuições
-* Arquivos mais alterados
-* Churn de código
-* Concentração de conhecimento
-* Histórico de alterações
-* Participação dos desenvolvedores
-* Pull Requests
-* Tempo de desenvolvimento e revisão
-* Dependências entre componentes
-
-Essas métricas podem ser combinadas para identificar **hotspots e pontos de risco**.
-
-## 🧪 Cenários que podem ser simulados
-
-A arquitetura da ferramenta permite trabalhar com diferentes hipóteses, como:
-
-**Saída de um desenvolvedor**
-
-Identifica quais arquivos e módulos seriam potencialmente afetados pela ausência daquele colaborador.
-
-**Aumento do volume de alterações**
-
-Avalia como o crescimento da atividade pode afetar áreas que já apresentam alto churn.
-
-**Concentração de conhecimento**
-
-Identifica componentes nos quais poucas pessoas possuem conhecimento ou participação significativa.
-
-**Refatoração de um módulo**
-
-Permite avaliar quais áreas podem ser priorizadas com base no histórico de alterações e retrabalho.
-
-**Alterações em componentes críticos**
-
-Analisa o histórico de determinados módulos para estimar possíveis impactos de mudanças futuras.
+Os indicadores são apresentados por meio de visualizações e informações organizadas no dashboard.
 
 ## 🎯 Problema
 
-Métricas tradicionais de Git mostram principalmente **o que aconteceu**.
+Métricas tradicionais de Git mostram principalmente o que aconteceu.
 
 Por exemplo:
 
-```text
-Commits: 1.284
-Contribuidores: 17
-Arquivo mais alterado: auth.py
-```
+- Quantidade de commits;
+- Número de contribuidores;
+- Arquivos mais alterados.
 
-Essas informações são úteis, mas não respondem perguntas importantes para equipes de desenvolvimento:
+Essas informações são úteis, mas não respondem sozinhas a perguntas importantes:
 
-> O que acontece se esse desenvolvedor sair?
+- O que acontece se um desenvolvedor deixar o projeto?
+- Qual módulo apresenta maior concentração de conhecimento?
+- Onde devemos concentrar nossos esforços de manutenção?
+- Quais áreas podem representar riscos para a continuidade do desenvolvimento?
 
-> Qual módulo representa maior risco para o projeto?
-
-> Onde devemos concentrar nossos esforços de manutenção?
-
-> Quais áreas podem se tornar um problema no futuro?
-
-O GitForesight busca transformar dados históricos em **informações para tomada de decisão**.
+O GitForesight busca transformar dados históricos em informações que auxiliem essas decisões.
 
 ## 🚀 Proposta de valor
 
-O GitForesight transforma o histórico de desenvolvimento em uma ferramenta de análise de risco.
+O GitForesight transforma o histórico de desenvolvimento em uma ferramenta de análise de riscos.
 
-Em vez de apenas:
+A plataforma busca ir além da pergunta:
 
-```text
-"O que aconteceu?"
+**"O que aconteceu?"**
+
+E oferecer informações para refletir sobre:
+
+**"Quais riscos podem surgir se os padrões atuais continuarem?"**
+
+## 🏗️ Arquitetura e funcionamento
+
+De forma simplificada, o fluxo da plataforma envolve:
+
+1. Conexão com o GitHub;
+2. Seleção do repositório e da branch;
+3. Coleta e processamento dos dados;
+4. Cálculo dos indicadores;
+5. Identificação e classificação de riscos;
+6. Apresentação dos resultados no dashboard;
+7. Geração de relatórios e análises.
+
+### Tecnologias utilizadas
+
+| Tecnologia | Aplicação |
+|---|---|
+| Python | Linguagem principal |
+| Streamlit | Interface e dashboard |
+| FastAPI | API e serviços de backend |
+| SQLite | Persistência de dados |
+| Git e GitHub | Controle de versão e integração com repositórios |
+| Pandas | Tratamento e análise de dados |
+| Plotly / Altair | Visualizações e gráficos |
+| Docker | Empacotamento e execução da aplicação |
+| Stripe | Integração com pagamentos e planos |
+
+## ⚙️ Instalação e execução
+
+O projeto pode ser executado utilizando Docker e Docker Compose.
+
+### Pré-requisitos
+
+- Docker Desktop instalado;
+- Docker Compose disponível;
+- Acesso à configuração da aplicação GitHub;
+- Arquivos de configuração e credenciais necessários para as integrações utilizadas.
+
+### Configuração
+
+Antes de iniciar a aplicação, configure os arquivos de credenciais e integração necessários:
+
+- `.streamlit/secrets.toml`;
+- `secrets/github-private-key.pem`.
+
+A chave privada deve corresponder à aplicação GitHub configurada para o projeto. As demais configurações devem seguir os parâmetros utilizados pelo ambiente de execução.
+
+**Importante:** não publique credenciais, tokens ou chaves privadas em repositórios públicos.
+
+### Executando com Docker
+
+Na pasta raiz do projeto, execute:
+
+```bash
+docker compose pull
 ```
 
-a ferramenta busca responder:
+Em seguida:
 
-```text
-"O que pode acontecer se esse padrão continuar?"
+```bash
+docker compose up -d
 ```
 
-## 🏗️ Funcionamento
+Após a inicialização, os serviços estarão disponíveis em:
 
-De forma simplificada:
+- **Dashboard:** http://localhost:8501
+- **API:** http://localhost:8000
 
-```text
-              ┌─────────────────┐
-              │   Repositório   │
-              │      Git        │
-              └────────┬────────┘
-                       │
-                       ▼
-              ┌─────────────────┐
-              │ Coleta de dados │
-              └────────┬────────┘
-                       │
-                       ▼
-              ┌─────────────────┐
-              │     Métricas    │
-              └────────┬────────┘
-                       │
-                       ▼
-              ┌─────────────────┐
-              │ Análise de risco│
-              └────────┬────────┘
-                       │
-                       ▼
-              ┌─────────────────┐
-              │    Simulação    │
-              └────────┬────────┘
-                       │
-                       ▼
-              ┌─────────────────┐
-              │     Relatório   │
-              └─────────────────┘
+Para encerrar os serviços:
+
+```bash
+docker compose down
 ```
 
-## 🛠️ Tecnologias
+## 📈 Funcionalidades desenvolvidas
 
-O projeto está sendo desenvolvido utilizando tecnologias voltadas para análise de dados e desenvolvimento de aplicações.
+O GitForesight reúne funcionalidades voltadas à análise e ao gerenciamento de riscos em repositórios:
 
-* Python
-* Git / GitHub
-* API do GitHub
-
-## 📈 Exemplo de resultado
-
-Uma análise poderia gerar informações como:
-
-```text
-========================================
-       ANÁLISE DE RISCO DO PROJETO
-========================================
-
-Contribuidores analisados: 12
-Arquivos analisados:      487
-Commits analisados:       2.341
-
-Hotspots identificados:   14
-Áreas de alto churn:       6
-Conhecimento concentrado:  3 módulos
-
-Risco geral: MÉDIO
-========================================
-```
-
-E uma simulação:
-
-```text
-========================================
-        SIMULAÇÃO DE CENÁRIO
-========================================
-
-Cenário:
-Saída do desenvolvedor #03
-
-Arquivos afetados:        31
-Módulos afetados:          5
-Sem segundo mantenedor:    9
-
-Risco estimado: CRÍTICO
-
-Principal área afetada:
-Authentication
-
-========================================
-```
-
-## 🔭 Roadmap
-
-* [ ] Coleta de dados do repositório
-* [ ] Análise de commits
-* [ ] Métricas de contribuição
-* [ ] Cálculo de churn
-* [ ] Identificação de hotspots
-* [ ] Análise de concentração de conhecimento
-* [ ] Sistema de classificação de risco
-* [ ] Simulação de saída de desenvolvedores
-* [ ] Simulação de cenários técnicos
-* [ ] Comparação entre cenários
-* [ ] Dashboard de visualização
-* [ ] Exportação de relatórios
-* [ ] Integração com CI/CD
+- Autenticação e integração com GitHub;
+- Conexão e seleção de repositórios;
+- Seleção de branch para análise;
+- Processamento do histórico de desenvolvimento;
+- Cálculo e classificação de indicadores de risco;
+- Identificação de hotspots;
+- Visualização de informações no dashboard;
+- Análise preditiva e simulação de cenários;
+- Histórico de análises;
+- Exportação de relatórios em PDF;
+- Configurações de análise por repositório;
+- Gerenciamento de planos e permissões;
+- Gerenciamento de equipes e acesso de visualizadores a repositórios autorizados.
 
 ## 🎓 Projeto acadêmico
 
-O GitForesight está sendo desenvolvido como projeto acadêmico com o objetivo de aplicar conceitos de:
+O GitForesight foi desenvolvido como projeto acadêmico, com o objetivo de aplicar conhecimentos de:
 
-* Engenharia de Software
-* Desenvolvimento de Sistemas
-* Análise de Dados
-* Gerenciamento de Projetos
-* Git e GitHub
-* DevOps
-* Análise de Riscos
+- Engenharia de Software;
+- Desenvolvimento de Sistemas;
+- Análise de Dados;
+- Gerenciamento de Projetos;
+- Git e GitHub;
+- DevOps;
+- Segurança da Informação;
+- Análise de Riscos.
 
-## ⚠️ Sobre as previsões
+## 🎥 Demonstração
 
-As simulações produzidas pelo GitForesight **não representam previsões determinísticas**.
+**Vídeo de apresentação e demonstração do GitForesight:**
 
-Os resultados são estimativas baseadas nos padrões encontrados no histórico do repositório e devem ser utilizados como apoio à tomada de decisão, e não como garantia de acontecimentos futuros.
+[[INSERIR LINK DO VÍDEO NO YOUTUBE](https://youtu.be/V3UD5bV7Usw?si=2D0PxsoEd9JIpWut)]
 
-## 📄 Licença
+## 👥 Integrantes
 
-Este projeto está sob a licença [colocar a licença].
+Preencha os dados abaixo conforme solicitado na entrega. Os integrantes devem estar em ordem alfabética.
+
+| Nome completo | Matrícula | Turma |
+|---|---|---|
+| [Nome completo] | [Matrícula] | [Turma] |
+| Maria Clara Guerreira Moita Viana | UC23102254 |
+| Maria Fernanda Lopes Rodrigues de Sousa | UC23101646 |
+
+## ⚠️ Sobre as análises
+
+As análises e simulações produzidas pelo GitForesight são estimativas baseadas nos dados disponíveis e nos padrões identificados no histórico do repositório.
+
+Os resultados devem ser utilizados como apoio à tomada de decisão, não como garantia de acontecimentos futuros.
+
+---
+
+**GitForesight — Transformando histórico em visão de risco.**
