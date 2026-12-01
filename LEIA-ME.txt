@@ -1,119 +1,99 @@
-VISÃO GERAL:
-() A ESTRUTURA DO VISÃO GERAL ESTÁ PRONTA, FALTA GARANTIR QUE OS DADOS ESTEJAM CORRETOS, ENTÃO ACHO MELHOR FAZER A LÓGICA DAS OUTRAS PÁGINAS
-() TESTAR COM OUTRO REPOSITÓRIO 
-() PEDIR PARA A IA DO FIGMA FAZER AS PÁGINAS QUE FALTAM
-() FAZER O APP GUARDAR SCANS ANTERIORES PARA QUE O USUÁRIO POSSA ACESSÁ-LO DEPOIS, SEM QUE UM SCAN SOBRESCREVA OUTRO
-() futuramente, ao clicar em um hotspot, poderemos apresentar quais desenvolvedores participaram daquele arquivo e simular o impacto da saída de um deles.
-() COLOCAR AS LINHAS PONTILHADAS NO GRÁFICO
-() COLOCAR PARA PEGAR O REPOSITÓRIO DO GITHUB E PODER SELECIONAR A BRANCH 
-() ALTERAR A INFORMAÇÃO DA VARREDURA
-() PERMITIR ACESSO À CONTA DE USUÁRIO PELA FOTO
+LEIA-ME — NOTAS DE DESENVOLVIMENTO DO GITFORESIGHT
+Atualizado em 01/12/2026
 
-CADASTRO:
-() CONFIGURAR O CADASTRO COM GITHUB
-(X) CONFIGURAR UM BANCO LOCAL
-() SIMULAR O SINGLE-SIGNON DA EMPRESA - FAZER AS LÓGICAS DE CADASTRO
-() LIMPAR O INPUT QUANDO DER UM ERRO
-() TIRAR O OLHINHO REPETIDO QUANDO ESCREVE
+Este arquivo é a lista de trabalho da equipe. A descrição do projeto e o passo a passo para executar estão no README.md.
+Legenda: (X) feito   () pendente
+Os itens foram conferidos no código. Os que ficaram pendentes sem verificação específica estão marcados com "conferir".
 
-LOGIN:
-(X) APLICAR A LÓGICA DE LOGIN
-() APLICAR A LÓGICA DE ESQUECEU A SENHA
-() APLICAR A LÓGICA DE MANTER SESSÃO
-() LIMPAR O INPUT QUANDO DER UM ERRO
-() COLOCAR O AVISO DE CONEXÃO SEGURA EMBAIXO
-() COLOCAR LIMITE DE TENTATIVAS
+=====================================================================
+VISÃO GERAL
+=====================================================================
+(X) Estrutura da Visão Geral pronta: 4 indicadores, heatmap de risco por semana, tendência do score e alertas por commit
+() Garantir que os dados estejam corretos e testar com outro repositório (conferir)
+() Páginas Heatmap de Risco e Análise Preditiva (hoje mostram "Em construção"); a simulação já existe em backend/app/simulation.py e falta ligá-la à tela
+() Guardar análises anteriores para o usuário acessar depois, sem que uma sobrescreva a outra (hoje os CSVs de data/ são sobrescritos)
+() Futuro: ao clicar em um hotspot, mostrar quais desenvolvedores participaram do arquivo e simular a saída de um deles
+(X) Linhas pontilhadas no gráfico (projeção da tendência)
+(X) Buscar o repositório no GitHub e permitir escolher a branch
+() Alterar a informação da varredura (conferir)
+() Permitir acesso à conta de usuário pela foto (a foto já aparece no topo; conferir se abre a conta)
 
----------------------------------------------------------------------------------------------------------------------------------------------------------------------
-Depois, na hora de iniciar a análise, o backend deverá validar novamente se o repositório selecionado pertence à instalação autorizada.
+=====================================================================
+CADASTRO
+=====================================================================
+(X) Cadastro e entrada com GitHub (OAuth 2.0 com PKCE)
+(X) Banco local (SQLite)
+() Simular o single sign-on da empresa e fazer as lógicas de cadastro correspondentes
+() Limpar o campo quando der erro (conferir)
+() Tirar o "olhinho" repetido ao digitar a senha (conferir)
 
-Arquivo	Responsabilidade	Situação
-github_oauth.py	Autenticação OAuth com PKCE	Implementado
-github_callback.py	Validação do retorno do GitHub	Implementado
-github_accounts.py	Vinculação da identidade GitHub ao usuário local	Implementado
-github.py	Consulta de informações pela API	Precisa de adaptação
-github_installation.py	Gerenciamento das instalações autorizadas	Ainda não apresentado
+=====================================================================
+LOGIN
+=====================================================================
+(X) Lógica de login com e-mail e senha
+(X) Lógica de "esqueceu a senha"
+(X) Lógica de "manter sessão"
+() Limpar o campo quando der erro (conferir)
+() Colocar o aviso de conexão segura embaixo (há um comentário pendente em views/auth.py)
+() Colocar limite de tentativas
 
-Sim! E acho que agora chegamos ao fluxo ideal para o GitForesight.
+=====================================================================
+PRIVACIDADE E SEGURANÇA
+=====================================================================
+() Pseudonimização de nomes e e-mails dos autores (ver PRIVACY-LEGAL.md)
+() Aviso de privacidade dentro da interface
+() Política de retenção e exclusão dos CSVs e das contas
+() Exportação de relatórios em CSV e JSON
+() Remover o print de depuração ("DEBUG — Installation ID") de views/choose_repo.py
+() Conferir que a pasta testes/ e o .streamlit/secrets.toml não contêm credenciais reais nem estão no repositório
 
-Você pode permitir que o usuário tenha um e-mail no GitForesight e utilize uma conta GitHub com outro e-mail. Não há problema nisso, porque são duas identidades com finalidades diferentes.
+=====================================================================
+ARQUIVOS DE INTEGRAÇÃO COM O GITHUB
+=====================================================================
+Arquivo                   Responsabilidade                                    Situação
+github_oauth.py           Autenticação OAuth com PKCE                         Implementado
+github_callback.py        Validação do retorno do GitHub                      Implementado
+github_accounts.py        Vinculação da identidade GitHub ao usuário local    Implementado
+github.py                 Consulta de contas, repositórios, branches e        Implementado
+                          estatísticas pela API
+github_installation.py    Gerenciamento das instalações autorizadas           Implementado (usado na escolha do repositório)
 
-Eu estruturaria assim:
-Fluxo 1 — Entrar com GitHub
-O usuário clica em Continuar com GitHub.
+Pendência: ao iniciar a análise, o backend deve validar de novo que o repositório selecionado pertence à instalação autorizada.
 
-Se já tiver autorizado a instalação da GitHub App, o GitForesight identifica os repositórios disponíveis e o direciona automaticamente para a choose_repo.py.
+=====================================================================
+NOTAS DE DESIGN: FLUXO DE ACESSO (decisões em discussão)
+=====================================================================
+1) Duas identidades
+A conta do GitForesight (e-mail e senha) e a conta do GitHub têm finalidades diferentes e podem usar e-mails diferentes.
+O vínculo é feito pelo identificador estável da conta GitHub (github_id), não pelo e-mail. Exemplo:
 
-Se ainda não tiver autorizado nenhum repositório, o GitForesight apresenta a etapa de instalação da App no GitHub.
+   Usuário GitForesight
+     |- ID: 15
+     |- E-mail: maria@gmail.com
+     '- Conta GitHub vinculada
+          |- GitHub ID: 123456
+          |- Login: Mariacmv
+          '- Instalação autorizada
 
-Não precisamos apresentar outro botão de conexão desnecessariamente.
-Fluxo 2 — Entrar com e-mail e senha
-Imagine este exemplo:
-- Conta GitForesight: maria@gmail.com
-- Conta GitHub: mariacmv@outlook.com
-O usuário entra no GitForesight utilizando o Gmail.
+2) Fluxo 1: entrar com GitHub
+O usuário clica em "Continuar com GitHub". Se já autorizou o GitHub App, o sistema identifica os repositórios e o leva direto para a escolha do repositório (choose_repo.py). Se ainda não autorizou nenhum, mostra a etapa de instalação do app.
 
-Como ainda não conectou uma conta GitHub, encontra a opção Conectar repositórios do GitHub.
+3) Fluxo 2: entrar com e-mail e senha
+O usuário entra com o e-mail, vê a opção "Conectar repositórios do GitHub", autentica no GitHub e autoriza os repositórios desejados.
 
-Ao clicar, autentica-se no GitHub e autoriza os repositórios desejados.
+4) Uma única tela de escolha de repositório
+Manter só o choose_repo.py e verificar a conexão antes de renderizar a lista: com instalação validada, mostra os repositórios; sem ela, mostra a etapa de conexão.
 
-O GitForesight registra essa associação:
-Usuário GitForesight
-        │
-        ├── ID: 15
-        ├── E-mail: maria@gmail.com
-        │
-        └── Conta GitHub vinculada
-                ├── GitHub ID: 123456
-                ├── Login: Mariacmv
-                └── Instalação autorizada
+5) Proposta para o MVP (ainda não implementada)
+Somente o fluxo com GitHub dá acesso direto ao analisador. Quem entra com e-mail tem um perfil de consulta (relatórios, indicadores e análises compartilhadas). A tela de autenticação deve explicar isso:
 
+   Como deseja acessar o GitForesight?
+   - Continuar com GitHub: ANÁLISE. Conecte seus repositórios autorizados para identificar riscos técnicos e organizacionais.
+   - Continuar com e-mail: CONSULTA. Acesse seu ambiente para visualizar relatórios, indicadores e análises compartilhadas com você.
+   O acesso aos repositórios depende das permissões concedidas no GitHub.
 
-O e-mail do GitHub não precisa coincidir com o e-mail cadastrado no GitForesight. Utilizaremos o identificador estável (github_id) para reconhecer a conta GitHub.
-O comportamento da choose_repo.py
-Independentemente de como o usuário entrou, o resultado será o mesmo:
-Repositórios conectados
-
-Conta GitHub: Mariacmv
-
-Conectado
-
-
-Ethical-Hacking-Studies
-
-
-Gerenciar permissões no GitHub
-
-A única diferença estará na primeira conexão.
-
-Minha recomendação: manter uma única choose_repo.py e fazer a verificação de conexão antes de renderizar a lista. Se o usuário já tiver uma instalação validada, mostramos os repositórios diretamente. Caso contrário, mostramos a opção de conexão.
-
-Assim você mantém a experiência que queria para quem entra com GitHub, sem prejudicar quem prefere cadastrar uma conta com e-mail e senha.
-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-Kkkkk sim! Inclusive, acho importante deixar isso explícito na própria tela de autenticação do GitForesight, para que o usuário saiba qual experiência está escolhendo.
-
-Só faria uma distinção: não é o login com GitHub que garante a segurança, mas a verificação das permissões do usuário e da GitHub App antes de permitir uma análise.
-
-Para o MVP, podemos estabelecer que somente o fluxo com GitHub oferece acesso direto ao analisador.
-
-Minha sugestão visual seria:
-Como deseja acessar o GitForesight?
-Continuar com GitHub
-
-Análise
-
-Conecte seus repositórios autorizados para identificar riscos técnicos e organizacionais.
-Continuar com e-mail
-
-Consulta
-
-Acesse seu ambiente para visualizar relatórios, indicadores e análises compartilhadas com você.
-O acesso aos repositórios depende das permissões concedidas no GitHub.
-Um detalhe que eu acrescentaria
-O usuário cadastrado com e-mail não precisa ficar permanentemente limitado à consulta. Futuramente, ele poderá vincular uma conta GitHub e habilitar o analisador.
-
-Isso evita que a escolha inicial se torne uma restrição definitiva.
-
-Também precisamos garantir que essa separação seja aplicada no backend, não apenas escondendo o botão de análise na interface.
-
-Eu incluiria essa explicação antes do cadastro/login, aproveitando a tela de autenticação que você já desenvolveu. É uma mudança pequena, mas esclarece a proposta do GitForesight desde o primeiro acesso.
+Detalhes:
+- Quem se cadastra com e-mail não fica limitado para sempre à consulta: no futuro poderá vincular uma conta GitHub e habilitar o analisador.
+- A separação precisa ser aplicada no backend, não só escondendo o botão de análise na interface.
+- A segurança não vem do login com GitHub, e sim da verificação das permissões do usuário e do GitHub App antes de permitir uma análise.
+- Situação atual: a tela de autenticação mostra apenas "Continuar com GitHub".
