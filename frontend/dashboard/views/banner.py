@@ -33,14 +33,14 @@ def _cards(items) -> str:
         for i, t, d in items
     )
 
-def _nav(publico: bool = False) -> str: 
+def _nav(publico: bool = False) -> str:
     entrar = '<a class="gf-btn pri" href="?entrar=1" target="_self">Entrar</a>' if publico else ""
     return f"""
     <header class="gf-nav"><div class="gf-wrap">
-      <img class="auth-brand-logo-img" src="data:image/png;base64,{_logo_base64()}">
-      <div class="auth-brand-text">
-        <div class="auth-brand-name">Git Foresight</div>
-      </div>
+      <a class="gf-logo" href="#topo">
+        <img src="data:image/png;base64,{_logo_base64()}" alt="Git Foresight">
+        <span>Git Foresight</span>
+      </a>
       <nav>
         <a href="#produto">O produto</a><a href="#como-funciona">Como funciona</a>
         <a href="#uso">Uso e limites</a><a href="#faq">Perguntas frequentes</a>

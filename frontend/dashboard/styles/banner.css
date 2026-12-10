@@ -801,3 +801,18 @@
     margin: 0 12px 0 0
   }
 }
+
+.gf-logo img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  border-radius: 6px;
+  display: block;
+}
+
+.gf-logo span {
+  font-size: .95rem;
+  font-weight: 600;
+  color: var(--gf-text);
+  white-space: nowrap;
+}

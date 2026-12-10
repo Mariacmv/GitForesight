@@ -53,12 +53,10 @@ if "autenticado" not in st.session_state:
 if "auth_view" not in st.session_state:
     st.session_state.auth_view = "cadastro"
 
-
-migrar_repositorios()
-
 def main():
     load_css()
     init_db()
+    migrar_repositorios()
 
     # 1. Detecta o retorno da instalação.
     processar_retorno_instalacao()
