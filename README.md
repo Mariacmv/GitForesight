@@ -196,8 +196,6 @@ O GitForesight foi desenvolvido como projeto acadêmico, com o objetivo de aplic
 
 ## 👥 Integrantes
 
-Preencha os dados abaixo conforme solicitado na entrega. Os integrantes devem estar em ordem alfabética.
-
 | Nome completo | Matrícula | Turma |
 |---|---|---|
 | [Nome completo] | [Matrícula] | [Turma] |
