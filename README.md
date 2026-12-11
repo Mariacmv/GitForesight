@@ -194,6 +194,20 @@ O GitForesight foi desenvolvido como projeto acadêmico, com o objetivo de aplic
 
 [[INSERIR LINK DO VÍDEO NO YOUTUBE](https://youtu.be/V3UD5bV7Usw?si=2D0PxsoEd9JIpWut)]
 
+## Prints
+
+### Banner de Apresentação
+![Banner](docs/images/banner.png)
+
+### Dashboard principal
+![Dashboard](docs/images/dashboard.png)
+
+### Hotspots
+![Hotspots](docs/images/hotspots.png)
+
+### Simulação de Turnover
+![Turnover](docs/images/turnover-simulation.png)
+
 ## 👥 Integrantes
 
 | Nome completo | Matrícula | Turma |
